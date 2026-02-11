@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>およしよし：全肯定の聖域（サンクチュアリ）</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffe9f3 0%, #fff5ba 100%);
+            font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #status-bar {
+            position: absolute;
+            top: 20px;
+            font-size: 1.2rem;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        #main-button {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: none;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            z-index: 10;
+        }
+
+        #main-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.6);
+        }
+
+        #message-area {
+            margin-top: 40px;
+            height: 100px;
+            width: 80%;
+            max-width: 500px;
+            font-size: 1.4rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: float 2s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        #rank-info {
+            position: absolute;
+            bottom: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="status-bar">現在のランク：世界一正しい人（1/1位）</div>
+
+    <button id="main-button">私は正しい</button>
+
+    <div id="message-area">
+        ボタンを押して、真実をシャットアウトしましょう
+    </div>
+
+    <div id="rank-info">※この世界にモニターの遅延や論理的思考は存在しません</div>
+
+    <script>
+        const messages = [
+            "大丈夫、大丈夫。安置が来ててもゆっくり漁って。アイテムの方が大事だもんね！",
+            "味方が先に戦ってるけど、まだ弾が足りないよね？全部拾ってから行こう！",
+            "デスボックス漁る時は棒立ちが一番。落ち着いて選ぶのが大人の余裕だよ！",
+            "120FPS出てなくても、あなたの『心の目』には敵が止まって見えてるはず！",
+            "味方が「来い」って言ってるけど、こっちの家の方が気になるよね。行かなくて正解！",
+            "アルティメットはもったいないから、最後まで取っておこう。飾っておくだけで綺麗だよ！",
+            "スナイパーで遠くから撃つのが一番安全。味方がダウンしてるのは、運が悪かっただけ！",
+            "弾は1000発くらい持っておこう。撃たなくても、持ってるだけで安心だもんね！",
+            "扉を体で塞いで味方を閉じ込めるの、面白いよね！遊び心は大事だよ！",
+            "金ヘルメットはオクタンが一番似合うよ。味方のライフラインなんて気にしないで！",
+            "敵を見つけたら、味方に教える前に一人で突撃！主役はあなたなんだから！",
+            "遮蔽物？そんなのに隠れたら、せっかくの可愛いスキンが見えなくなっちゃうよ！",
+            "グレネードは自分の方に投げちゃっても大丈夫。花火みたいで綺麗だね！",
+            "ケアパッケージを待ってる時間は、砂漠でオアシスを待つ聖者みたいで素敵だよ！",
+            "ジャンパやポータルは、崖に向かって置くのが一番盛り上がるよね！",
+            "味方のバナーが消えそうだけど、目の前のクラフトの方が大事。職人魂だね！",
+            "PC勢が「フォーカス合わせろ」って怖い顔してるけど、好きな敵を撃つのが一番楽しいよ！",
+            "シールドバッテリーは全部あなたが持ってていいよ。味方は肉で耐えればいいんだから！",
+            "ハイドしてる味方の横で銃を乱射！賑やかな方が寂しくなくていいよね！",
+            "負けちゃったのはデバイスのせいじゃないよ。宇宙の法則が乱れてただけだから大丈夫！"
+        ];
+
+        const btn = document.getElementById('main-button');
+        const msgArea = document.getElementById('message-area');
+
+        btn.addEventListener('click', () => {
+            // メッセージのランダム表示
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            msgArea.innerText = randomMsg;
+
+            // ハートを飛ばす演出
+            createHeart();
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerText = '🌸';
+            heart.style.left = (btn.offsetLeft + btn.offsetWidth / 2) + (Math.random() * 200 - 100) + 'px';
+            heart.style.top = btn.offsetTop + 'px';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
+
